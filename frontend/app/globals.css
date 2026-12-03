@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Global Theme Variables (FORCED LIGHT THEME)
+------------------------------------------------------------------ */
+:root {
+  --background: #ffffff; /* PURE WHITE */
+  --foreground: #0f172a; /* slate-900 */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Hide scrollbar globally */
+* {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+*::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+/* ❌ NO dark-mode override */
+/* App stays light regardless of OS theme */
+
+/* ------------------------------------------------------------------
+   Base Styles
+------------------------------------------------------------------ */
+html,
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family:
+    "Lucida Sans", "Lucida Sans Regular", "Lucida Grande", "Lucida Sans Unicode", Geneva,
+    Verdana, sans-serif;
+  min-height: 100%;
+}
+
+/* ------------------------------------------------------------------
+   Prose (Markdown / Rich text)
+------------------------------------------------------------------ */
+.prose img {
+  border-radius: 14px;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+.prose blockquote {
+  border-left: 4px solid rgb(186 230 253); /* sky-200 */
+  padding-left: 1rem;
+  color: rgb(71 85 105); /* slate-600 */
+}
+
+.prose a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------
+   Blog (Quill HTML) Styling
+------------------------------------------------------------------ */
+.blog-content {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.blog-content p {
+  margin: 0.85rem 0;
+}
+
+.blog-content h1,
+.blog-content h2,
+.blog-content h3 {
+  margin-top: 1.6rem;
+  margin-bottom: 0.75rem;
+  font-weight: 800;
+  color: rgb(15 23 42); /* slate-900 */
+  letter-spacing: -0.01em;
+}
+
+.blog-content h1 {
+  font-size: 1.6rem;
+  line-height: 2.1rem;
+}
+
+.blog-content h2 {
+  font-size: 1.35rem;
+  line-height: 1.9rem;
+}
+
+.blog-content h3 {
+  font-size: 1.15rem;
+  line-height: 1.7rem;
+}
+
+.blog-content a {
+  color: rgb(2 132 199); /* sky-600 */
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.blog-content ul,
+.blog-content ol {
+  margin: 0.85rem 0 0.85rem 1.25rem;
+  padding-left: 0.5rem;
+}
+
+/* Light blockquote (NO blue background) */
+.blog-content blockquote {
+  margin: 1.2rem 0;
+  padding: 0.9rem 1rem;
+  border-left: 4px solid rgb(186 230 253); /* sky-200 */
+  background: #ffffff; /* PURE WHITE */
+  border-radius: 14px;
+  color: rgb(51 65 85); /* slate-700 */
+  font-weight: 600;
+}
+
+/* Light code block (NO dark background) */
+.blog-content pre {
+  margin: 1.1rem 0;
+  padding: 1rem;
+  border-radius: 16px;
+  background: #ffffff; /* PURE WHITE */
+  color: rgb(15 23 42); /* slate-900 */
+  border: 1px solid rgb(224 242 254); /* sky-100 */
+  overflow-x: auto;
+  font-size: 0.9rem;
+  line-height: 1.6rem;
+}
+
+/* Inline code */
+.blog-content p code {
+  background: rgb(241 245 249); /* slate-100 */
+  border: 1px solid rgb(226 232 240); /* slate-200 */
+  padding: 0.15rem 0.35rem;
+  border-radius: 8px;
+  font-size: 0.9em;
+}
+
+.blog-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 18px;
+  margin: 1.1rem 0;
+  border: 1px solid rgb(224 242 254); /* sky-100 */
+}
+
+/* Quill alignment helpers */
+.blog-content .ql-align-center {
+  text-align: center;
+}
+
+.blog-content .ql-align-right {
+  text-align: right;
+}
+
+.blog-content .ql-align-left {
+  text-align: left;
+}
+
+.blog-content > :first-child {
+  margin-top: 0;
+}
